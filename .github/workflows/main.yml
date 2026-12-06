@@ -2,8 +2,13 @@ name: Keep Streamlit Apps Awake
 
 on:
   schedule:
-    - cron: "0 */4 * * *"
+    - cron: "17 * * * *"
+      timezone: "Asia/Shanghai"
   workflow_dispatch:
+
+concurrency:
+  group: wake-streamlit
+  cancel-in-progress: false
 
 jobs:
   wake:
